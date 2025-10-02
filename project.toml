@@ -1,0 +1,27 @@
+[project]
+id = "shishant-kanojia-app"
+name = "Shishant's Flask App"
+version = "1.0.0"
+
+[build]
+include = [
+  "app/src/",
+  "app/requirements.txt"
+]
+exclude = [
+  "app/tests/",
+  "*.pyc",
+  "__pycache__/"
+]
+
+[[build.buildpacks]]
+id = "paketo-buildpacks/python"
+version = "1.0.0"
+
+[[build.env]]
+name = "BP_PYTHON_VERSION"
+value = "3.9.*"
+
+[[build.env]]
+name = "BP_WEB_SERVER"
+value = "gunicorn"

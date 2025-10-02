@@ -1,0 +1,20 @@
+api: 0.2
+
+builders:
+  - id: cloud-native/python
+    version: latest
+  - id: cloud-native/nodejs
+    version: latest
+
+env:
+  - name: BP_PYTHON_VERSION
+    value: "3.9.*"
+  - name: BP_WEB_SERVER
+    value: "web-server"
+  - name: BP_WEB_SERVER_ROOT
+    value: "src"
+
+stack:
+  id: io.builders.stacks.bionic
+  build-image: cloud-native/build:base-cnb
+  run-image: cloud-native/run:base-cnb

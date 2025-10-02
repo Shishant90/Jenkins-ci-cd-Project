@@ -1,0 +1,45 @@
+---
+- name: Deploy Application
+  hosts: app_servers
+  become: yes
+  
+  tasks:
+    - name: Update system packages
+      apt:
+        update_cache: yes
+        upgrade: dist
+    
+    - name: Install Docker
+      apt:
+        name: docker.io
+        state: present
+    
+    - name: Start Docker service
+      systemd:
+        name: docker
+        state: started
+        enabled: yes
+    
+    - name: Pull application image
+      docker_image:
+        name: "{{ app_image }}"
+        source: pull
+    
+    - name: Run application container
+      docker_container:
+        name: my-app
+        image: "{{ app_image }}"
+        ports:
+          - "80:8080"
+        restart_policy: always
+    
+    - name: Install OpenSSH server
+      apt:
+        name: openssh-server
+        state: present
+    
+    - name: Start SSH service
+      systemd:
+        name: ssh
+        state: started
+        enabled: yes
